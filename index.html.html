@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥚 Sorpresa del Equipo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .egg {
+            width: 200px;
+            height: 250px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            background-size: 400% 400%;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin: 0 auto 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: eggGlow 3s ease-in-out infinite;
+        }
+
+        .egg:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .egg.cracked {
+            animation: crack 0.8s ease-in-out forwards;
+        }
+
+        @keyframes eggGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes crack {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2) rotate(10deg); }
+            100% { transform: scale(0.8) rotate(-5deg); opacity: 0; }
+        }
+
+        .surprise {
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.8s ease;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .surprise.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleBounce 1s ease-in-out;
+        }
+
+        @keyframes titleBounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .message {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .konami-hint {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .konami-hint:hover {
+            opacity: 1;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            animation: confetti-fall 3s ease-in-out infinite;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .reset-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.8);
+            font-size: 1rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="egg" id="egg"></div>
+        <div class="surprise" id="surprise">
+            <h1 class="title">¡SORPRESA! 🎉</h1>
+            <div class="message">
+                <p>🎊 <strong>¡Felicidades por encontrar este huevo de pascua!</strong> 🎊</p>
+                <p>Tu curiosidad y dedicación hacen que este equipo sea increíble.</p>
+                <p>¿Sabías que escribir código limpio es como encontrar huevos de pascua? ¡Ambos requieren atención a los detalles! 🥚✨</p>
+                <p><em>"Los mejores huevos de pascua no están en el código, están en las sonrisas que creamos juntos." - Tu Equipo Favorito</em></p>
+            </div>
+            <button class="reset-btn" onclick="resetEgg()">💎 Romper otro huevo, socia</button>
+        </div>
+    </div>
+
+    <div class="konami-hint">
+        💰 Pista de socia millionaire:<br>
+        Prueba el código Konami<br>
+        ⬆️⬆️⬇️⬇️⬅️➡️⬅️➡️ B A
+    </div>
+
+    <div class="instruction">
+        Tap en el huevo, socia 🐣💎
+    </div>
+
+    <script>
+        const egg = document.getElementById('egg');
+        const surprise = document.getElementById('surprise');
+        const instruction = document.querySelector('.instruction');
+        
+        // Contador de clics para sorpresas adicionales
+        let clickCount = 0;
+        const surpriseMessages = [
+            "💎 <strong>¡Felicidades, socia!</strong> 💎<br>Una vez más demostraste por qué eres una self-made millionaire 💰<br>Tu curiosidad por los detalles es lo que nos hace un equipo de élite.<br><em>'El éxito no se mide en líneas de código, sino en las sonrisas que creamos juntas.' - Las Socias</em>",
+            "🚀 <strong>¡Socia nivel PRO!</strong> 🚀<br>¡WOW! Sigues explorando como toda una self-made millionaire que no se conforma con lo básico 💪<br>Dato millonario: Este huevo tiene más capas que nuestro último sprint... ¡pero es mucho más divertido! 📈😄",
+            "👑 <strong>¡CEO de huevos de pascua!</strong> 👑<br>¿En serio, socia? ¿Todavía aquí? 😅<br>Está bien, te revelamos el secreto: Solo las verdaderas self-made millionaires tienen esta persistencia. ¡Y tú eres LA PRUEBA VIVIENTE! 💎🔥",
+            "🏆 <strong>¡SOCIA DIAMOND LEVEL!</strong> 🏆<br>¡OFICIALMENTE ERES LA CEO DE HUEVOS DE PASCUA! 👑💰<br>Tu mentalidad de self-made millionaire está en otro nivel. Las socias estamos orgullosas 💪❤️<br><em>P.D.: Ahora ve a hacer más millones... en código 😉💸</em>"
+        ];
+
+        egg.addEventListener('click', function() {
+            crackEgg();
+        });
+
+        function crackEgg() {
+            egg.classList.add('cracked');
+            instruction.style.display = 'none';
+            
+            setTimeout(() => {
+                egg.style.display = 'none';
+                surprise.classList.add('show');
+                createConfetti();
+                updateMessage();
+            }, 800);
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#2ecc71', '#e74c3c'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 100);
+            }
+        }
+
+        function updateMessage() {
+            const messageIndex = Math.min(clickCount, surpriseMessages.length - 1);
+            document.querySelector('.message').innerHTML = '<p>' + surpriseMessages[messageIndex] + '</p>';
+            clickCount++;
+        }
+
+        function resetEgg() {
+            egg.style.display = 'block';
+            egg.classList.remove('cracked');
+            surprise.classList.remove('show');
+            instruction.style.display = 'block';
+            
+            // Reset con una pequeña animación
+            setTimeout(() => {
+                egg.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    egg.style.transform = 'scale(1)';
+                }, 200);
+            }, 100);
+        }
+
+        // Código Konami para sorpresa extra
+        let konamiCode = [];
+        const konamiSequence = [
+            'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
+            'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
+            'KeyB', 'KeyA'
+        ];
+
+        document.addEventListener('keydown', function(e) {
+            konamiCode.push(e.code);
+            
+            if (konamiCode.length > konamiSequence.length) {
+                konamiCode.shift();
+            }
+            
+            if (konamiCode.join('') === konamiSequence.join('')) {
+                activateKonamiSurprise();
+                konamiCode = [];
+            }
+        });
+
+        function activateKonamiSurprise() {
+            document.body.style.animation = 'rainbow 2s ease-in-out infinite';
+            
+            const konamiMessage = document.createElement('div');
+            konamiMessage.innerHTML = `
+                <div style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+                           background: rgba(0,0,0,0.9); color: white; padding: 30px; border-radius: 15px; 
+                           text-align: center; z-index: 1000; font-size: 1.5rem;">
+                    <h2>🎮 ¡CÓDIGO KONAMI DE SOCIA! 🎮</h2>
+                    <p>¡Eres una verdadeira NINJA MILLIONAIRE! 💰🥷</p>
+                    <p>Las socias definitivamente eligieron bien 🔥👑</p>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">¡A seguir haciendo historia juntas!</p>
+                    <button onclick="this.parentElement.parentElement.remove(); document.body.style.animation = ''" 
+                            style="margin-top: 15px; padding: 10px 20px; background: #667eea; color: white; 
+                                   border: none; border-radius: 10px; cursor: pointer;">¡Las socias rules! 💎</button>
+                </div>
+            `;
+            document.body.appendChild(konamiMessage);
+        }
+
+        // CSS para el efecto arcoíris
+        const rainbowStyle = document.createElement('style');
+        rainbowStyle.textContent = `
+            @keyframes rainbow {
+                0% { filter: hue-rotate(0deg); }
+                100% { filter: hue-rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(rainbowStyle);
+    </script>
+</body>
+</html>
